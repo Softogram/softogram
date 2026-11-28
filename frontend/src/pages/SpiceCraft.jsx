@@ -23,8 +23,10 @@ export default function SpiceCraft() {
   // Which store this device was sent to, or "none". Shown as data-store so a
   // test can tell "decided to stay" apart from "has not decided yet".
   const [store, setStore] = useState();
-  // React's StrictMode runs this effect twice in development, and a second
-  // location.replace cancels the first; the jump is started once.
+  // React's StrictMode runs this effect twice in development, where a second
+  // location.replace cancels the first mid-flight. Production runs it once;
+  // this keeps development the same, so a test that waits on the navigation
+  // itself does not see it aborted.
   const started = useRef(false);
 
   useEffect(() => {
