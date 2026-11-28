@@ -33,7 +33,11 @@ function markDismissed() {
 export default function LeadMagnet() {
   const { pathname } = useLocation();
   // A founders' launch checklist is off-topic for students, and must never pop up during checkout.
-  const hideOnAdmin = pathname.startsWith("/admin") || pathname.startsWith("/upsolve");
+  // Nor for a friend who followed a SpiceCraft player's link to get the game.
+  const hideOnAdmin =
+    pathname.startsWith("/admin") ||
+    pathname.startsWith("/upsolve") ||
+    /^\/spicecraft\/?$/.test(pathname);
   const [open, setOpen] = useState(false);
   const [email, setEmail] = useState("");
   const [honeypot, setHoneypot] = useState("");
