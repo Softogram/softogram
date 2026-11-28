@@ -82,6 +82,17 @@ function renderRoute(baseHtml, route, meta) {
   html = upsert(html, /<meta\s+name="twitter:title"[^>]*>/i, `<meta name="twitter:title" content="${attr(meta.title)}" />`);
   html = upsert(html, /<meta\s+name="twitter:description"[^>]*>/i, `<meta name="twitter:description" content="${attr(meta.description)}" />`);
 
+  // A route with a picture of its own (SpiceCraft's page, which players' shared
+  // pictures link to) shows it in link previews instead of the site banner.
+  if (meta.image) {
+    const image = `${SITE_ORIGIN}${meta.image}`;
+    html = upsert(html, /<meta\s+property="og:image"[^>]*>/i, `<meta property="og:image" content="${attr(image)}" />`);
+    html = upsert(html, /<meta\s+property="og:image:width"[^>]*>/i, `<meta property="og:image:width" content="${attr(meta.imageWidth)}" />`);
+    html = upsert(html, /<meta\s+property="og:image:height"[^>]*>/i, `<meta property="og:image:height" content="${attr(meta.imageHeight)}" />`);
+    html = upsert(html, /<meta\s+property="og:image:alt"[^>]*>/i, `<meta property="og:image:alt" content="${attr(meta.imageAlt)}" />`);
+    html = upsert(html, /<meta\s+name="twitter:image"[^>]*>/i, `<meta name="twitter:image" content="${attr(image)}" />`);
+  }
+
   return html;
 }
 
@@ -112,6 +123,22 @@ function verify(route, file, meta) {
   const description = html.match(/<meta\s+name="description"\s+content="([^"]*)"/i);
   if (!description || description[1] !== attr(meta.description)) {
     problems.push("description did not match");
+  }
+
+  if (meta.image) {
+    const expectedImage = attr(`${SITE_ORIGIN}${meta.image}`);
+    for (const [name, pattern] of [
+      ["og:image", /<meta\s+property="og:image"\s+content="([^"]*)"/i],
+      ["twitter:image", /<meta\s+name="twitter:image"\s+content="([^"]*)"/i],
+    ]) {
+      const found = html.match(pattern);
+      if (!found || found[1] !== expectedImage) {
+        problems.push(`${name} is ${found ? `"${found[1]}"` : "missing"}, expected "${expectedImage}"`);
+      }
+    }
+    for (const field of ["imageWidth", "imageHeight", "imageAlt"]) {
+      if (!meta[field]) problems.push(`has an image but no ${field} in routeMeta.json`);
+    }
   }
 
   // More than one <title> means a substitution inserted rather than replaced,

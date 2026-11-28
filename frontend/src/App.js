@@ -15,6 +15,7 @@ import ScrollToHash from "@/components/ScrollToHash";
 const Home = lazy(() => import("@/pages/Home"));
 const Products = lazy(() => import("@/pages/Products"));
 const Apps = lazy(() => import("@/pages/Apps"));
+const SpiceCraft = lazy(() => import("@/pages/SpiceCraft"));
 const ClientWork = lazy(() => import("@/pages/ClientWork"));
 const Blog = lazy(() => import("@/pages/Blog"));
 const BlogPost = lazy(() => import("@/pages/BlogPost"));
@@ -78,6 +79,9 @@ function App() {
               <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
               <Route path="/refund-policy" element={<RefundPolicy />} />
               <Route path="/cookie-policy" element={<CookiePolicy />} />
+              {/* Printed on every picture SpiceCraft shares, and in the line sent
+                  with it: keep the path. A phone is sent on to its own store. */}
+              <Route path="/spicecraft" element={<SpiceCraft />} />
               <Route path="/spicecraft/privacy" element={<SpiceCraftPrivacyPolicy />} />
               {/* SpiceCraft's App Store Support URL. Keep the exact path: changing
                   it means changing the listing on Apple's side. */}
