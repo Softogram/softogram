@@ -137,8 +137,19 @@ function verify(route, file, meta) {
         problems.push(`${name} is ${found ? `"${found[1]}"` : "missing"}, expected "${expectedImage}"`);
       }
     }
-    for (const field of ["imageWidth", "imageHeight", "imageAlt"]) {
-      if (!meta[field]) problems.push(`has an image but no ${field} in routeMeta.json`);
+    for (const [field, property] of [
+      ["imageWidth", "og:image:width"],
+      ["imageHeight", "og:image:height"],
+      ["imageAlt", "og:image:alt"],
+    ]) {
+      if (!meta[field]) {
+        problems.push(`has an image but no ${field} in routeMeta.json`);
+        continue;
+      }
+      const found = html.match(new RegExp(`<meta\\s+property="${property}"\\s+content="([^"]*)"`, "i"));
+      if (!found || found[1] !== attr(meta[field])) {
+        problems.push(`${property} is ${found ? `"${found[1]}"` : "missing"}, expected "${attr(meta[field])}"`);
+      }
     }
   }
 

@@ -10,10 +10,12 @@
 // Crawlers that run JavaScript and dress up as phones. Google reads every page
 // as an Android phone and Apple's crawler as an iPhone, so without this a
 // crawler would be sent to a store and this page would never be indexed.
-// Link-preview fetchers (WhatsApp, iMessage, Slack) never run JavaScript, so
-// they need no entry here. A real phone whose name happens to contain "bot"
+// iMessage may build its link preview in a hidden web view that runs the page;
+// its user agent says it is a Mac (on an iPhone, with touch points) and carries
+// "Facebot Twitterbot", which "bot" catches, so the preview shows this page.
+// A real phone whose name happens to contain "bot" (a Cubot, the Botim app)
 // sees both buttons, which is the safe failure.
-const CRAWLER = /bot|crawl|spider|slurp|lighthouse|inspectiontool|mediapartners/i;
+const CRAWLER = /bot|crawl|spider|slurp|lighthouse|inspectiontool|mediapartners|googleother/i;
 
 export function storeFor(userAgent = "", maxTouchPoints = 0) {
   if (CRAWLER.test(userAgent)) return null;
@@ -25,7 +27,9 @@ export function storeFor(userAgent = "", maxTouchPoints = 0) {
   // Mac. Macs have no touch screen, so more than one touch point is the iPad.
   if (/Macintosh/.test(userAgent) && maxTouchPoints > 1) return "appStore";
 
-  // Phones and tablets alike: Google Play runs on both.
+  // Phones, and tablets in their mobile mode: Google Play runs on both. Chrome
+  // on a large Android tablet asks for desktop sites by default and drops
+  // "Android" from its user agent, so it sees both buttons.
   if (/Android/.test(userAgent)) return "googlePlay";
 
   return null;
