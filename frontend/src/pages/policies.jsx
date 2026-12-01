@@ -227,21 +227,28 @@ export function CookiePolicy() {
 /**
  * SpiceCraft is a separate product (a mobile puzzle game), not a Softogram
  * client engagement, so its policy describes a different thing entirely: no
- * accounts, no purchases yet, the one real data flow being Google AdMob's ads.
+ * accounts, no purchases yet, and two data flows, Google AdMob's ads and play
+ * statistics through Google Analytics for Firebase (from game version 1.2.1).
  * Source text lives in the SpiceCraft repo at docs/store/privacy-policy.md,
  * founder-confirmed 2026-09-30; kept in sync by hand since the two repos
  * don't share a build.
  */
 export function SpiceCraftPrivacyPolicy() {
   return (
-    <PolicyLayout title="SpiceCraft Privacy Policy" route="/spicecraft/privacy" lastUpdated="September 2026">
+    <PolicyLayout title="SpiceCraft Privacy Policy" route="/spicecraft/privacy" lastUpdated="1 December 2026">
+      <p style={{ color: "#8b949e" }}>
+        SpiceCraft is a puzzle game made by Softogram. This page explains, in plain words, what the
+        game does with information about you.
+      </p>
       <PolicySection title="The short version">
         <p>
-          The game itself does not collect anything about you. It does not ask for your name, your
-          email address or your location, and it has no accounts to sign in to. Everything the game
-          remembers is stored on your own phone. The one exception is advertising: the game shows ads
-          from Google AdMob, and AdMob collects some information about your device in order to show
-          them. That is described below.
+          The game does not ask for your name, your email address or your location, and it has no
+          accounts to sign in to. Your progress is stored on your own phone. Two things leave it. The
+          game shows ads from Google AdMob, and AdMob collects some information about your device in
+          order to show them. And the game sends us statistics about how it is played, such as which
+          levels are started and finished, through Google Analytics for Firebase, so we can make the
+          puzzles fairer. Neither is linked to your name, and our statistics are never linked to your
+          advertising ID. Both are described below.
         </p>
       </PolicySection>
       <PolicySection title="What the game stores on your phone">
@@ -259,11 +266,18 @@ export function SpiceCraftPrivacyPolicy() {
             say something fitting when you win
           </li>
           <li>how many levels you have won in a row, for the same reason</li>
+          <li>how many times you have started each level, for the statistics described below</li>
           <li>whether you have bought the remove-ads option, for when that exists</li>
         </ul>
         <p className="mt-4">
           There is nothing in that file that identifies you. There is no name, no email address, no
           phone number, no account and no device identifier of any kind.
+        </p>
+        <p className="mt-4">
+          Separately from that file, Google Analytics for Firebase keeps two random numbers on your
+          phone, made the first time it runs, so that one phone&apos;s statistics can be told apart
+          from another&apos;s. They are not your advertising ID and are not linked to it.
+          Uninstalling the game removes them, and a new install makes new ones.
         </p>
         <p className="mt-4">
           <strong className="text-white">Deleting it is simple: uninstall the game.</strong> Removing
@@ -347,7 +361,44 @@ export function SpiceCraftPrivacyPolicy() {
           them being connected to what you did before.
         </p>
       </PolicySection>
-      <PolicySection title="Your choices about ads in Europe, the UK and Switzerland">
+      <PolicySection title="Statistics about how the game is played">
+        <p>
+          From version 1.2.1, the game sends us statistics about how it is played, through Google
+          Analytics for Firebase, a Google service. We use them to see where players get stuck, which
+          levels are too hard, and whether help and adverts are fair, so we can make the game better.
+        </p>
+        <p className="mt-4">
+          The statistics say things like: level 8 was started for the second time; it was lost when
+          the moves ran out; a hint was used; a video was watched for five more moves; an advert
+          between levels was shown. They include the first pour of each attempt at a level, as two jar
+          positions, and nothing else from the board. Firebase also records some things by itself:
+          when the game is first opened and each time it is used, how long it is in front, app and
+          phone system updates, on Android when the game is uninstalled, and when adverts from Google
+          AdMob are requested, shown, tapped or reward you. Each of these carries the app&apos;s
+          version, the phone&apos;s system version, whether it is a phone or a tablet, the
+          phone&apos;s time zone, the country and region worked out from your IP address, and the
+          random numbers described above.
+        </p>
+        <p className="mt-4">
+          The statistics never include your name, an account, your advertising ID, or any other
+          identifier of your phone. Google Analytics does not keep your IP address, and we have
+          switched off its collection of your city and your phone&apos;s model. We do not use the
+          statistics for advertising, we have not linked them to any advertising account, and we have
+          switched off Google&apos;s options to use them for its own products.
+        </p>
+        <p className="mt-4">
+          <strong className="text-white">
+            In the European Economic Area, the United Kingdom and Switzerland,
+          </strong>{" "}
+          nothing is sent unless you agree. Google&apos;s consent form, described below, asks you
+          about it, and if you say no, or have not answered yet, the game sends no statistics at all.
+        </p>
+        <p className="mt-4">
+          The statistics are kept for 14 months and then deleted. Google&apos;s role is described in
+          the policies linked under &quot;Advertising&quot;.
+        </p>
+      </PolicySection>
+      <PolicySection title="Your choices in Europe, the UK and Switzerland">
         <p>
           If you are in the European Economic Area, the United Kingdom or Switzerland, the first time
           you open the game you are asked whether you agree to personalised ads. That screen is
@@ -357,6 +408,15 @@ export function SpiceCraftPrivacyPolicy() {
           <li>If you agree, ads may be chosen based on information about your device.</li>
           <li>If you do not agree, you still see ads, but they are not personalised.</li>
         </ul>
+        <p className="mt-4">
+          The same form also asks whether we may use statistics about how you play, as described under
+          &quot;Statistics about how the game is played&quot;. If you agree, the game sends them; if
+          you do not, it sends none.
+        </p>
+        <p className="mt-4">
+          If you already answered this form before version 1.2.1, it is shown to you once more after
+          the update, because it now asks about statistics too.
+        </p>
         <p className="mt-4">
           <strong className="text-white">The game plays exactly the same either way.</strong> Nothing
           in the puzzle is locked behind that choice.
@@ -371,15 +431,16 @@ export function SpiceCraftPrivacyPolicy() {
           <li>collect or use your location</li>
           <li>read your contacts, photos, microphone, camera or files</li>
           <li>
-            use an analytics service. Unity&apos;s analytics and crash reporting are switched off in
-            this app
+            use any statistics service other than Google Analytics for Firebase, or any crash
+            reporting service. Unity&apos;s own analytics and crash reporting are switched off in this
+            app
           </li>
           <li>show ads from any company other than Google AdMob</li>
           <li>sell anything, and it contains no purchases</li>
         </ul>
         <p className="mt-4">
-          We receive no information from the game at all. The only company that receives anything is
-          Google, as described above.
+          The only information we receive from the game is the statistics described above. The only
+          company that receives anything is Google, for advertising and for those statistics.
         </p>
       </PolicySection>
       <PolicySection title="Children">
@@ -400,16 +461,18 @@ export function SpiceCraftPrivacyPolicy() {
       </PolicySection>
       <PolicySection title="How long anything is kept">
         <p>
-          We keep nothing, so there is nothing for us to delete. The data Google collects for
-          advertising is kept according to Google&apos;s own retention rules, which are described in
-          Google&apos;s privacy policy linked above.
+          Our play statistics are kept for 14 months and then deleted automatically. We keep nothing
+          else. The data Google collects for advertising is kept according to Google&apos;s own
+          retention rules, which are described in Google&apos;s privacy policy linked above.
         </p>
       </PolicySection>
       <PolicySection title="Your rights">
         <p>
           Depending on where you live, you may have the right to ask what information is held about
-          you, to have it corrected, or to have it deleted. Because we hold nothing about you, any such
-          request about advertising data has to go to Google, whose privacy policy explains how.
+          you, to have it corrected, or to have it deleted. Our statistics carry no name and no
+          account, only random numbers we cannot see on your phone, so we cannot tell which of them
+          are yours. Uninstalling the game ends them, and they are deleted after 14 months. A request
+          about advertising data has to go to Google, whose privacy policy explains how.
         </p>
         <p className="mt-4">
           If you want to make a request of us, or you simply want to ask a question, write to{" "}
@@ -421,8 +484,8 @@ export function SpiceCraftPrivacyPolicy() {
       </PolicySection>
       <PolicySection title="Changes to this policy">
         <p>
-          If the game changes in a way that affects this policy, for example if a purchase is added,
-          this page is updated before that version of the game is released. The date at the top is the
+          If the game changes in a way that affects this policy, for example if a purchase or a new
+          statistic is added, this page is updated before that version of the game is released. The date at the top is the
           date of the last change.
         </p>
       </PolicySection>
