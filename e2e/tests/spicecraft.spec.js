@@ -213,6 +213,42 @@ for (const viewport of [
   });
 }
 
+const BOOST_PATH = "/spicecraft/instagram-post-boost";
+const BOOST_APP_STORE =
+  "https://apps.apple.com/app/apple-store/id6818140363?pt=129533520&ct=instagram%20post%20boost&mt=8";
+const BOOST_GOOGLE_PLAY =
+  "https://play.google.com/store/apps/details?id=com.softogram.spicecraft&referrer=utm_source%3Dinstagram%26utm_medium%3Dpaid_social%26utm_campaign%3Dinstagram_post_boost";
+
+for (const c of [
+  { device: "an iPhone, inside Instagram's own browser", ua: UA.iPhoneInstagram, goes: BOOST_APP_STORE },
+  { device: "an Android phone", ua: UA.androidPhone, goes: BOOST_GOOGLE_PLAY },
+]) {
+  test.describe(`the Instagram post boost link on ${c.device}`, () => {
+    test.use({ userAgent: c.ua, viewport: PHONE });
+
+    test("goes straight to the tracked store link", async ({ page }) => {
+      await touchPoints(page, 5);
+      const visits = await stubStores(page);
+      await page.goto(BOOST_PATH);
+      await expect(page).toHaveURL(c.goes);
+      expect(visits).toEqual([c.goes]);
+    });
+  });
+}
+
+test.describe("the Instagram post boost link on a PC", () => {
+  test.use({ userAgent: UA.windows, viewport: DESKTOP });
+
+  test("shows both buttons with the tracked links, and no popup", async ({ page }) => {
+    await stubStores(page);
+    await page.goto(BOOST_PATH);
+    await expect(page.getByTestId("spicecraft-page")).toHaveAttribute("data-store", "none");
+    await expect(page.getByTestId("spicecraft-app-store")).toHaveAttribute("href", BOOST_APP_STORE);
+    await expect(page.getByTestId("spicecraft-google-play")).toHaveAttribute("href", BOOST_GOOGLE_PLAY);
+    await expect(page.getByTestId("lead-magnet-trigger")).toHaveCount(0);
+  });
+});
+
 test.describe("the launch-checklist popup", () => {
   test.use({ userAgent: UA.windows, viewport: DESKTOP });
 
