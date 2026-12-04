@@ -15,6 +15,10 @@ import ScrollToHash from "@/components/ScrollToHash";
 const Home = lazy(() => import("@/pages/Home"));
 const Products = lazy(() => import("@/pages/Products"));
 const Apps = lazy(() => import("@/pages/Apps"));
+const SpiceCraft = lazy(() =>
+  import("@/pages/AppPage").then((m) => ({ default: m.SpiceCraft })),
+);
+const Ryup = lazy(() => import("@/pages/AppPage").then((m) => ({ default: m.Ryup })));
 const ClientWork = lazy(() => import("@/pages/ClientWork"));
 const Blog = lazy(() => import("@/pages/Blog"));
 const BlogPost = lazy(() => import("@/pages/BlogPost"));
@@ -39,6 +43,9 @@ const SupportPage = lazy(() =>
 );
 const Upsolve = lazy(() => import("@/pages/Upsolve"));
 const UpsolveEnrol = lazy(() => import("@/pages/UpsolveEnrol"));
+const SpiceCraftInstagramBoost = lazy(() =>
+  import("@/pages/AppPage").then((m) => ({ default: m.SpiceCraftInstagramBoost })),
+);
 const Admin = lazy(() => import("@/pages/Admin"));
 
 function RouteFallback() {
@@ -78,6 +85,14 @@ function App() {
               <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
               <Route path="/refund-policy" element={<RefundPolicy />} />
               <Route path="/cookie-policy" element={<CookiePolicy />} />
+              {/* Printed on every picture SpiceCraft shares, and in the line sent
+                  with it: keep the path. A phone is sent on to its own store. */}
+              <Route path="/spicecraft" element={<SpiceCraft />} />
+              {/* Ryup's single shareable link, the same idea. */}
+              <Route path="/ryup" element={<Ryup />} />
+              {/* "Instagram post boost link": the website address on the boosted
+                  Instagram post. Same page, tracked store links. */}
+              <Route path="/spicecraft/instagram-post-boost" element={<SpiceCraftInstagramBoost />} />
               <Route path="/spicecraft/privacy" element={<SpiceCraftPrivacyPolicy />} />
               {/* SpiceCraft's App Store Support URL. Keep the exact path: changing
                   it means changing the listing on Apple's side. */}

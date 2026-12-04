@@ -28,12 +28,17 @@ const FETCH_TIMEOUT_MS = 3500;
 const PRERENDERED_ROUTES = new Set([
   "/products",
   "/apps",
+  "/ryup",
+  "/spicecraft",
+  "/spicecraft/instagram-post-boost",
   "/client-work",
   "/blog",
   "/privacy-policy",
   "/terms-and-conditions",
   "/refund-policy",
   "/cookie-policy",
+  "/spicecraft/privacy",
+  "/support",
   "/upsolve",
   "/upsolve/enrol",
 ]);

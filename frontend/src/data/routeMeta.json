@@ -1,5 +1,5 @@
 {
-  "_comment": "Single source of truth for per-route SEO metadata (issue #80). Consumed at runtime by each page's SeoHead and at build time by scripts/prerender.js, so the raw HTML a non-JS crawler receives cannot drift from what React renders. JSON rather than a module so plain Node can read it without a build step. Blog posts are deliberately absent: they are CMS content and are handled by the Lambda@Edge share.html path.",
+  "_comment": "Single source of truth for per-route SEO metadata (issue #80). Consumed at runtime by each page's SeoHead and at build time by scripts/prerender.js, so the raw HTML a non-JS crawler receives cannot drift from what React renders. JSON rather than a module so plain Node can read it without a build step. Blog posts are deliberately absent: they are CMS content and are handled by the Lambda@Edge share.html path. A route may add image (a path on this site), imageWidth, imageHeight and imageAlt for its own link-preview picture; without them it keeps the site's banner.",
   "routes": {
     "/": {
       "title": "Softogram | Software that actually ships",
@@ -36,6 +36,26 @@
     "/cookie-policy": {
       "title": "Cookie Policy | Softogram",
       "description": "Cookie Policy for Softogram — custom software and website solutions."
+    },
+    "/ryup": {
+      "title": "Ryup by Softogram | The alarm clock that gets you up",
+      "description": "Ryup rings, then asks you to do a short spoken activity to wake up properly. On Google Play; the iPhone version is coming soon."
+    },
+    "/spicecraft": {
+      "title": "SpiceCraft by Softogram | Free sort puzzle for iPhone and Android",
+      "description": "A sort puzzle set in a spice mill: tap a jar, tap another, and the spice pours across. Free on the App Store and Google Play.",
+      "image": "/products/spicecraft-feature.jpg",
+      "imageWidth": 1024,
+      "imageHeight": 500,
+      "imageAlt": "SpiceCraft: sort, pour, solve"
+    },
+    "/spicecraft/instagram-post-boost": {
+      "title": "Get SpiceCraft | Free sort puzzle by Softogram",
+      "description": "A sort puzzle set in a spice mill: tap a jar, tap another, and the spice pours across. Free on the App Store and Google Play.",
+      "image": "/products/spicecraft-feature.jpg",
+      "imageWidth": 1024,
+      "imageHeight": 500,
+      "imageAlt": "SpiceCraft: sort, pour, solve"
     },
     "/spicecraft/privacy": {
       "title": "SpiceCraft Privacy Policy | Softogram",

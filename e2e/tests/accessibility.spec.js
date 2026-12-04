@@ -6,6 +6,7 @@ const ROUTES = [
   { path: "/products", ready: "products-page" },
   { path: "/client-work", ready: "client-work-page" },
   { path: "/blog", ready: "blog-page" },
+  { path: "/spicecraft", ready: "spicecraft-page" },
 ];
 
 test.describe("landmarks (issue #93)", () => {
