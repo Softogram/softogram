@@ -37,8 +37,20 @@
       "title": "Cookie Policy | Softogram",
       "description": "Cookie Policy for Softogram — custom software and website solutions."
     },
+    "/ryup": {
+      "title": "Ryup by Softogram | The alarm clock that gets you up",
+      "description": "Ryup rings, then asks you to do a short spoken activity to wake up properly. On Google Play; the iPhone version is coming soon."
+    },
     "/spicecraft": {
       "title": "SpiceCraft by Softogram | Free sort puzzle for iPhone and Android",
+      "description": "A sort puzzle set in a spice mill: tap a jar, tap another, and the spice pours across. Free on the App Store and Google Play.",
+      "image": "/products/spicecraft-feature.jpg",
+      "imageWidth": 1024,
+      "imageHeight": 500,
+      "imageAlt": "SpiceCraft: sort, pour, solve"
+    },
+    "/spicecraft/instagram-post-boost": {
+      "title": "Get SpiceCraft | Free sort puzzle by Softogram",
       "description": "A sort puzzle set in a spice mill: tap a jar, tap another, and the spice pours across. Free on the App Store and Google Play.",
       "image": "/products/spicecraft-feature.jpg",
       "imageWidth": 1024,

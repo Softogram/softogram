@@ -72,6 +72,10 @@ export const PRODUCTS = [
       googlePlay: "https://play.google.com/store/apps/details?id=com.softogram.ryup_app",
       iosNote: "iPhone version coming soon",
     },
+    page: {
+      path: "/ryup",
+      tagline: "An alarm clock that asks you to wake up properly. On Google Play, iPhone coming soon.",
+    },
   },
   {
     id: "spicecraft",
@@ -97,6 +101,29 @@ export const PRODUCTS = [
       googlePlay: "https://play.google.com/store/apps/details?id=com.softogram.spicecraft",
       // Went live on the App Store on 2026-11-03, in every storefront.
       appStore: "https://apps.apple.com/app/spicecraft-sort-puzzle/id6818140363",
+    },
+    page: {
+      path: "/spicecraft",
+      tagline: "A sort puzzle set in a spice mill. Free on iPhone and Android.",
+      privacyPath: "/spicecraft/privacy",
+      // The Play Store's feature graphic: the game's own logo and wordmark.
+      banner: {
+        src: "/products/spicecraft-feature.jpg",
+        alt: "SpiceCraft: sort, pour, solve",
+        width: 1024,
+        height: 500,
+      },
+    },
+    // Tracked store links for the boosted Instagram post, used only by
+    // /spicecraft/instagram-post-boost. Keep them out of `stores` above, or
+    // every visitor to the site would be counted as coming from the advert.
+    instagramPostBoostStores: {
+      // Play reads the tags packed into `referrer` (its acquisition reports).
+      googlePlay:
+        "https://play.google.com/store/apps/details?id=com.softogram.spicecraft&referrer=utm_source%3Dinstagram%26utm_medium%3Dpaid_social%26utm_campaign%3Dinstagram_post_boost",
+      // "instagram post boost" campaign link, generated in App Store Connect.
+      appStore:
+        "https://apps.apple.com/app/apple-store/id6818140363?pt=129533520&ct=instagram%20post%20boost&mt=8",
     },
   },
 ];
