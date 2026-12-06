@@ -39,7 +39,8 @@
     },
     "/ryup": {
       "title": "Ryup by Softogram | The alarm clock that gets you up",
-      "description": "Ryup rings, then asks you to do a short spoken activity to wake up properly. On Google Play; the iPhone version is coming soon."
+      "description": "Ryup rings, then asks you to do a short spoken activity to wake up properly. On Google Play; the iPhone version is coming soon.",
+      "storeLinks": "ryup"
     },
     "/spicecraft": {
       "title": "SpiceCraft by Softogram | Free sort puzzle for iPhone and Android",
@@ -47,7 +48,8 @@
       "image": "/products/spicecraft-feature.jpg",
       "imageWidth": 1024,
       "imageHeight": 500,
-      "imageAlt": "SpiceCraft: sort, pour, solve"
+      "imageAlt": "SpiceCraft: sort, pour, solve",
+      "storeLinks": "spicecraft"
     },
     "/spicecraft/privacy": {
       "title": "SpiceCraft Privacy Policy | Softogram",
