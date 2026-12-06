@@ -100,7 +100,9 @@ for (const c of CASES) {
         await expect(page.getByTestId("spicecraft-page")).toHaveAttribute("data-store", "none");
         await expect(page.getByTestId("spicecraft-app-store")).toHaveAttribute("href", APP_STORE);
         await expect(page.getByTestId("spicecraft-google-play")).toHaveAttribute("href", GOOGLE_PLAY);
-        expect(new URL(page.url()).pathname).toBe("/spicecraft");
+        // With or without the slash: the live site adds it, and so does the test server now that
+        // /spicecraft/ is also a folder (the boost page lives in it).
+        expect(new URL(page.url()).pathname).toMatch(/^\/spicecraft\/?$/);
         expect(visits).toEqual([]);
       });
     }
@@ -213,39 +215,79 @@ for (const viewport of [
   });
 }
 
-const BOOST_PATH = "/spicecraft/instagram-post-boost";
+// The boosted Instagram post's address is one small static file, not part of the React app, so
+// a phone is sent on without first downloading the website's code. Its rules are written out
+// again inside that file, so every device above is run through it too: if the two ever
+// disagree, one of these fails.
+const BOOST_PATH = "/spicecraft/instagram-post-boost/";
 const BOOST_APP_STORE =
   "https://apps.apple.com/app/apple-store/id6818140363?pt=129533520&ct=instagram%20post%20boost&mt=8";
 const BOOST_GOOGLE_PLAY =
   "https://play.google.com/store/apps/details?id=com.softogram.spicecraft&referrer=utm_source%3Dinstagram%26utm_medium%3Dpaid_social%26utm_campaign%3Dinstagram_post_boost";
+const BOOST_OF = { [APP_STORE]: BOOST_APP_STORE, [GOOGLE_PLAY]: BOOST_GOOGLE_PLAY };
 
-for (const c of [
-  { device: "an iPhone, inside Instagram's own browser", ua: UA.iPhoneInstagram, goes: BOOST_APP_STORE },
-  { device: "an Android phone", ua: UA.androidPhone, goes: BOOST_GOOGLE_PLAY },
-]) {
+for (const c of CASES) {
   test.describe(`the Instagram post boost link on ${c.device}`, () => {
-    test.use({ userAgent: c.ua, viewport: PHONE });
+    test.use({ userAgent: c.ua, viewport: c.viewport });
 
-    test("goes straight to the tracked store link", async ({ page }) => {
-      await touchPoints(page, 5);
-      const visits = await stubStores(page);
-      await page.goto(BOOST_PATH);
-      await expect(page).toHaveURL(c.goes);
-      expect(visits).toEqual([c.goes]);
-    });
+    if (c.goes) {
+      test(`goes straight to the tracked link for ${c.goes === APP_STORE ? "the App Store" : "Google Play"}`, async ({ page }) => {
+        await touchPoints(page, c.touch);
+        const visits = await stubStores(page);
+        await page.goto(BOOST_PATH);
+        await expect(page).toHaveURL(BOOST_OF[c.goes]);
+        expect(visits).toEqual([BOOST_OF[c.goes]]);
+      });
+    } else {
+      test("stays, and shows both buttons with the tracked links", async ({ page }) => {
+        await touchPoints(page, c.touch);
+        const visits = await stubStores(page);
+        await page.goto(BOOST_PATH);
+        await expect(page.getByTestId("spicecraft-page")).toHaveAttribute("data-store", "none");
+        await expect(page.getByTestId("spicecraft-app-store")).toHaveAttribute("href", BOOST_APP_STORE);
+        await expect(page.getByTestId("spicecraft-google-play")).toHaveAttribute("href", BOOST_GOOGLE_PLAY);
+        expect(visits).toEqual([]);
+      });
+    }
   });
 }
+
+test.describe("the Instagram post boost link is fast", () => {
+  test.use({ userAgent: UA.androidPhone, viewport: PHONE });
+
+  test("downloads no website code before sending a phone on", async ({ page }) => {
+    await touchPoints(page, 5);
+    await stubStores(page);
+    const requested = [];
+    page.on("request", (r) => requested.push(new URL(r.url()).pathname));
+    await page.goto(BOOST_PATH);
+    await expect(page).toHaveURL(BOOST_GOOGLE_PLAY);
+    expect(requested.filter((p) => p.startsWith("/static/"))).toEqual([]);
+  });
+
+  test("Back from the store does not bounce to the store again", async ({ page }) => {
+    await touchPoints(page, 5);
+    await stubStores(page);
+    await page.goto("/");
+    await page.goto(BOOST_PATH);
+    await expect(page).toHaveURL(BOOST_GOOGLE_PLAY);
+    await page.goBack();
+    await expect(page).toHaveURL(`${urls.FRONTEND_URL}/`);
+  });
+});
 
 test.describe("the Instagram post boost link on a PC", () => {
   test.use({ userAgent: UA.windows, viewport: DESKTOP });
 
-  test("shows both buttons with the tracked links, and no popup", async ({ page }) => {
+  test("has the game's name and a title, and never scrolls sideways", async ({ page }) => {
     await stubStores(page);
     await page.goto(BOOST_PATH);
-    await expect(page.getByTestId("spicecraft-page")).toHaveAttribute("data-store", "none");
-    await expect(page.getByTestId("spicecraft-app-store")).toHaveAttribute("href", BOOST_APP_STORE);
-    await expect(page.getByTestId("spicecraft-google-play")).toHaveAttribute("href", BOOST_GOOGLE_PLAY);
-    await expect(page.getByTestId("lead-magnet-trigger")).toHaveCount(0);
+    await expect(page).toHaveTitle("Get SpiceCraft | Free sort puzzle by Softogram");
+    await expect(page.getByRole("heading", { level: 1, name: "SpiceCraft" })).toBeVisible();
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+    );
+    expect(overflow).toBeLessThanOrEqual(0);
   });
 });
 

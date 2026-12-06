@@ -30,6 +30,8 @@ const PRERENDERED_ROUTES = new Set([
   "/apps",
   "/ryup",
   "/spicecraft",
+  // A static file, not in routeMeta.json: listed so the edge serves it without the bucket's
+  // extra redirect to the trailing slash, which a phone would wait for.
   "/spicecraft/instagram-post-boost",
   "/client-work",
   "/blog",

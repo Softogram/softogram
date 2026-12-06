@@ -43,9 +43,6 @@ const SupportPage = lazy(() =>
 );
 const Upsolve = lazy(() => import("@/pages/Upsolve"));
 const UpsolveEnrol = lazy(() => import("@/pages/UpsolveEnrol"));
-const SpiceCraftInstagramBoost = lazy(() =>
-  import("@/pages/AppPage").then((m) => ({ default: m.SpiceCraftInstagramBoost })),
-);
 const Admin = lazy(() => import("@/pages/Admin"));
 
 function RouteFallback() {
@@ -90,9 +87,6 @@ function App() {
               <Route path="/spicecraft" element={<SpiceCraft />} />
               {/* Ryup's single shareable link, the same idea. */}
               <Route path="/ryup" element={<Ryup />} />
-              {/* "Instagram post boost link": the website address on the boosted
-                  Instagram post. Same page, tracked store links. */}
-              <Route path="/spicecraft/instagram-post-boost" element={<SpiceCraftInstagramBoost />} />
               <Route path="/spicecraft/privacy" element={<SpiceCraftPrivacyPolicy />} />
               {/* SpiceCraft's App Store Support URL. Keep the exact path: changing
                   it means changing the listing on Apple's side. */}
