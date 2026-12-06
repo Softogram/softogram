@@ -30,6 +30,8 @@ const INDEX = path.join(BUILD_DIR, "index.html");
 const SITE_ORIGIN = "https://softogram.in";
 
 const { routes } = require(path.join(__dirname, "..", "src", "data", "routeMeta.json"));
+const storeLinks = require(path.join(__dirname, "..", "src", "data", "storeLinks.json"));
+const { storeRedirectScript } = require("./storeRedirect");
 
 /** Escape for use inside a double-quoted HTML attribute. */
 function attr(value) {
@@ -62,6 +64,11 @@ function upsert(html, pattern, replacement) {
 function renderRoute(baseHtml, route, meta) {
   const canonical = `${SITE_ORIGIN}${route}`;
   let html = baseHtml;
+
+  // An app's page forwards a phone to its store before any of the website's code downloads.
+  if (meta.storeLinks) {
+    html = html.replace("<head>", `<head>${storeRedirectScript(storeLinks[meta.storeLinks])}`);
+  }
 
   html = upsert(html, /<title>[\s\S]*?<\/title>/i, `<title>${text(meta.title)}</title>`);
   html = upsert(
@@ -150,6 +157,18 @@ function verify(route, file, meta) {
       if (!found || found[1] !== attr(meta[field])) {
         problems.push(`${property} is ${found ? `"${found[1]}"` : "missing"}, expected "${attr(meta[field])}"`);
       }
+    }
+  }
+
+  if (meta.storeLinks) {
+    const script = storeRedirectScript(storeLinks[meta.storeLinks]);
+    const head = html.indexOf("<head>");
+    // It must come first in <head>: anything before it that downloads would delay the forward.
+    if (head < 0 || html.slice(head + "<head>".length, head + "<head>".length + script.length) !== script) {
+      problems.push("the store redirect is not the first thing in <head>");
+    }
+    if (!script.includes(storeLinks[meta.storeLinks].googlePlay)) {
+      problems.push("the store redirect does not carry the Google Play link");
     }
   }
 
