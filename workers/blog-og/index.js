@@ -28,12 +28,19 @@ const FETCH_TIMEOUT_MS = 3500;
 const PRERENDERED_ROUTES = new Set([
   "/products",
   "/apps",
+  "/ryup",
+  "/spicecraft",
+  // A static file, not in routeMeta.json: listed so the edge serves it without the bucket's
+  // extra redirect to the trailing slash, which a phone would wait for.
+  "/spicecraft/instagram-post-boost",
   "/client-work",
   "/blog",
   "/privacy-policy",
   "/terms-and-conditions",
   "/refund-policy",
   "/cookie-policy",
+  "/spicecraft/privacy",
+  "/support",
   "/upsolve",
   "/upsolve/enrol",
 ]);

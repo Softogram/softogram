@@ -3,7 +3,7 @@
  * Static seeds only (no localStorage / admin).
  */
 import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { PRODUCTS, PRODUCT_REVIEWS } from "@/data/products";
 import {
   G,
@@ -14,7 +14,6 @@ import {
   Reveal,
 } from "@/components/redesign/homePrimitives";
 import SeoHead from "@/components/redesign/SeoHead";
-import StoreBadges from "@/components/redesign/StoreBadges";
 import { metaFor } from "@/lib/routeMeta";
 import { breadcrumbLd } from "@/lib/seo";
 
@@ -230,15 +229,6 @@ function ProductModal({ product, onClose }) {
             </div>
           )}
 
-          {product.stores && (
-            <div
-              className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2"
-              data-testid="product-modal-stores"
-            >
-              <StoreBadges product={product} testIdPrefix="product-modal" />
-            </div>
-          )}
-
           <div className="mt-8 flex gap-3">
             <Link
               to="/#contact"
@@ -283,6 +273,9 @@ function slugify(cat) {
 export default function Products() {
   const [selected, setSelected] = useState(null);
   const [filter, setFilter] = useState("All");
+  const navigate = useNavigate();
+  // An app has a page of its own, so its link can be shared; a tool opens here.
+  const openProduct = (p) => (p.page ? navigate(p.page.path) : setSelected(p));
 
   const categories = [
     "All",
@@ -381,15 +374,15 @@ export default function Products() {
               return (
                 <Reveal key={p.id} delay={i * 100}>
                   <div
-                    role="button"
+                    role={p.page ? "link" : "button"}
                     tabIndex={0}
                     className="rounded-sm overflow-hidden flex flex-col h-full cursor-pointer transition-all duration-300"
                     style={{ background: CARD, border: `1px solid ${BORDER}` }}
-                    onClick={() => setSelected(p)}
+                    onClick={() => openProduct(p)}
                     onKeyDown={(e) => {
                       if (e.key === "Enter" || e.key === " ") {
                         e.preventDefault();
-                        setSelected(p);
+                        openProduct(p);
                       }
                     }}
                     onMouseEnter={(e) => {

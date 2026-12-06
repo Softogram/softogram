@@ -184,3 +184,21 @@ class UpsolvePaymentEvent(Base):
     event: Mapped[str] = mapped_column(String(60))
     payload: Mapped[dict] = mapped_column(JSON, default=dict)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
+
+
+class CampaignHit(Base):
+    """One visit to a campaign link, such as the address on the boosted Instagram post.
+
+    Anonymous on purpose: no IP address, cookie or user agent is kept, only the day, the
+    campaign's name, which store the visitor was sent to and a coarse device kind.
+    """
+
+    __tablename__ = "campaign_hits"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    campaign: Mapped[str] = mapped_column(String(40), index=True)
+    # appStore, googlePlay, or none (shown the page with both buttons).
+    store: Mapped[str] = mapped_column(String(12))
+    # ios, android or other, read from the user agent and then forgotten.
+    device: Mapped[str] = mapped_column(String(8))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow, index=True)

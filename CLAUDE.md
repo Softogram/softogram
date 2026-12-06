@@ -55,10 +55,15 @@ When adding UI, match the patterns already in `frontend/src/components/redesign/
 
 **Frontend**: `frontend/src/App.js` is a thin (~77 line) router only.
 Every page is lazy-loaded from `frontend/src/pages/`, and shared sections live in `frontend/src/components/redesign/`.
-Routes: `/`, `/products`, `/apps`, `/client-work`, `/blog`, `/blog/:slug`, `/admin`, `/privacy-policy`, `/terms-and-conditions`, `/refund-policy`, `/cookie-policy`, `/spicecraft/privacy`, `/support`, `/upsolve`, `/upsolve/enrol`, plus a `*` 404.
+Routes: `/`, `/products`, `/apps`, `/ryup`, `/spicecraft`, `/spicecraft/instagram-post-boost`, `/client-work`, `/blog`, `/blog/:slug`, `/admin`, `/privacy-policy`, `/terms-and-conditions`, `/refund-policy`, `/cookie-policy`, `/spicecraft/privacy`, `/support`, `/upsolve`, `/upsolve/enrol`, plus a `*` 404.
 `/case-studies` is a permanent redirect to `/client-work`.
 `/spicecraft/privacy` and `/support` are SpiceCraft's privacy policy and Support URLs in the app stores: keep both paths exactly as they are, because changing one means changing the store listing.
 `/apps` holds every store link on one page, and Softogram's X and LinkedIn profiles link to it: keep that path too.
+`/spicecraft` is the address printed on every picture a SpiceCraft player shares, and in the line sent with it, so it is baked into the game: keep that path too.
+It sends an iPhone or iPad to the App Store and an Android phone to Google Play (`frontend/src/lib/storeFor.js`); anything else, a crawler included, sees both buttons.
+`/ryup` works the same way (`frontend/src/pages/AppPage.jsx`), and a device whose store does not have the app yet sees the page.
+`/spicecraft/instagram-post-boost` is the address on the boosted Instagram post, with tracked store links.
+It is one small static file, `frontend/public/spicecraft/instagram-post-boost/index.html`, not part of the React app, so a phone is sent on without first downloading the website's code; keep it that way, and keep its rules the same as `storeFor.js` (the e2e test holds them together).
 `/upsolve` is the landing page for Upsolve by Softogram (live online DSA coaching) and is printed as a QR code on physical flyers: keep that path too.
 Its copy lives in `frontend/src/data/upsolve.js` and its dates and fees in `backend/upsolve.py`; both must match the flyers in the sibling `softogram-upsolve/` folder.
 
@@ -71,6 +76,7 @@ Its copy lives in `frontend/src/data/upsolve.js` and its dates and fees in `back
 - `GET /api/content/blog/{slug}/share.html` - prerendered OG HTML for crawlers
 - `GET|POST /api/content/blog/{slug}/comments` - public comment read and submit
 - `POST /api/admin/login` plus `/api/admin/*` for blog, projects, comments, leads, upload, analytics
+- `POST /api/campaign-hit?c=<campaign>&s=<appStore|googlePlay|none>` - an anonymous count of visits to a campaign link (the static boost page sends it as a beacon); shown in the admin analytics tab; `backend/campaigns.py`. Stores no IP address, cookie or user agent
 - `/api/upsolve/*` and `/api/admin/upsolve/*` - demo bookings, live seat counters and Razorpay enrolment, all in `backend/upsolve.py`; setup in `docs/ops/upsolve-payments.md`
 
 Contact form posts `{ name, email, phone, service, message }` plus a honeypot field (issue #5).
