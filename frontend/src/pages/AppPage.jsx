@@ -23,8 +23,9 @@ const byId = (id) => PRODUCTS.find((p) => p.id === id);
 const SPICECRAFT = byId("spicecraft");
 const RYUP = byId("ryup");
 
-/** `stores` and `route` let a tracked advert link reuse an app's page. */
-function AppPage({ app, stores = app.stores, route = app.page.path }) {
+function AppPage({ app }) {
+  const { stores } = app;
+  const route = app.page.path;
   // Which store this device was sent to, or "none". Shown as data-store so a
   // test can tell "decided to stay" apart from "has not decided yet".
   const [store, setStore] = useState();
@@ -137,14 +138,4 @@ export function SpiceCraft() {
 
 export function Ryup() {
   return <AppPage app={RYUP} />;
-}
-
-export function SpiceCraftInstagramBoost() {
-  return (
-    <AppPage
-      app={SPICECRAFT}
-      stores={SPICECRAFT.instagramPostBoostStores}
-      route="/spicecraft/instagram-post-boost"
-    />
-  );
 }

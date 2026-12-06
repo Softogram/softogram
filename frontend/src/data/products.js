@@ -114,17 +114,6 @@ export const PRODUCTS = [
         height: 500,
       },
     },
-    // Tracked store links for the boosted Instagram post, used only by
-    // /spicecraft/instagram-post-boost. Keep them out of `stores` above, or
-    // every visitor to the site would be counted as coming from the advert.
-    instagramPostBoostStores: {
-      // Play reads the tags packed into `referrer` (its acquisition reports).
-      googlePlay:
-        "https://play.google.com/store/apps/details?id=com.softogram.spicecraft&referrer=utm_source%3Dinstagram%26utm_medium%3Dpaid_social%26utm_campaign%3Dinstagram_post_boost",
-      // "instagram post boost" campaign link, generated in App Store Connect.
-      appStore:
-        "https://apps.apple.com/app/apple-store/id6818140363?pt=129533520&ct=instagram%20post%20boost&mt=8",
-    },
   },
 ];
 

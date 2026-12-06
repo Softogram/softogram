@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Get SpiceCraft | Free sort puzzle by Softogram</title>
+<meta name="description" content="A sort puzzle set in a spice mill: tap a jar, tap another, and the spice pours across. Free on the App Store and Google Play." />
+<link rel="canonical" href="https://softogram.in/spicecraft/instagram-post-boost" />
+<meta property="og:title" content="Get SpiceCraft | Free sort puzzle by Softogram" />
+<meta property="og:description" content="A sort puzzle set in a spice mill: tap a jar, tap another, and the spice pours across. Free on the App Store and Google Play." />
+<meta property="og:url" content="https://softogram.in/spicecraft/instagram-post-boost" />
+<meta property="og:image" content="https://softogram.in/products/spicecraft-feature.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<style>
+  html, body { margin: 0; min-height: 100%; background: #09090e; color: #e2e8f0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 32rem; margin: 0 auto; padding: 4rem 1.5rem; text-align: center; }
+  img.banner { width: 100%; height: auto; border-radius: 4px; border: 1px solid #30363d; margin-bottom: 2rem; }
+  h1 { font-size: 2.25rem; margin: 0 0 0.75rem; font-weight: 600; }
+  p { color: #8b949e; font-size: 1.1rem; line-height: 1.5; margin: 0 0 2rem; }
+  .stores { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; justify-content: center; }
+  .stores img { display: block; }
+</style>
+</head>
+<body>
+<!--
+  The address on the boosted Instagram post: it must send a phone to its store at once, so it is
+  one small file with no website code to download first (the full page took a few seconds on a
+  phone). The rules for who goes where are the same as src/lib/storeFor.js, and the e2e test
+  holds the two together. The store links are the tracked ones from App Store Connect and
+  Google Play (campaign "instagram post boost").
+-->
+<main data-testid="spicecraft-page" data-store="">
+  <img class="banner" src="/products/spicecraft-feature.jpg" alt="SpiceCraft: sort, pour, solve" width="1024" height="500" data-testid="spicecraft-banner" />
+  <h1>SpiceCraft</h1>
+  <p>A sort puzzle set in a spice mill. Free on iPhone and Android.</p>
+  <div class="stores">
+    <a id="play" href="https://play.google.com/store/apps/details?id=com.softogram.spicecraft&amp;referrer=utm_source%3Dinstagram%26utm_medium%3Dpaid_social%26utm_campaign%3Dinstagram_post_boost" target="_blank" rel="noopener noreferrer" data-testid="spicecraft-google-play">
+      <img src="/badges/google-play-badge.png" alt="Get SpiceCraft on Google Play" width="646" height="250" style="height:64px;width:auto" />
+    </a>
+    <a id="apple" href="https://apps.apple.com/app/apple-store/id6818140363?pt=129533520&amp;ct=instagram%20post%20boost&amp;mt=8" target="_blank" rel="noopener noreferrer" data-testid="spicecraft-app-store">
+      <img src="/badges/app-store-badge.svg" alt="Download SpiceCraft on the App Store" width="120" height="40" style="height:43px;width:auto" />
+    </a>
+  </div>
+</main>
+<script>
+(function () {
+  var ua = navigator.userAgent || "";
+  var store = "none";
+  // Crawlers that run scripts and dress up as phones are never sent on (so the page can be previewed).
+  if (!/bot|crawl|spider|slurp|lighthouse|inspectiontool|mediapartners|googleother/i.test(ua) && !/Windows Phone/i.test(ua)) {
+    if (/iPhone|iPad|iPod/.test(ua)) store = "appStore";
+    // Since iPadOS 13 an iPad's Safari says it is a Mac; a Mac has no touch screen.
+    else if (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) store = "appStore";
+    else if (/Android/.test(ua)) store = "googlePlay";
+  }
+  var link = store === "appStore" ? document.getElementById("apple") : store === "googlePlay" ? document.getElementById("play") : null;
+  document.querySelector("main").setAttribute("data-store", store);
+  // replace, not assign: Back from the store must not land here and be sent straight back.
+  // One anonymous count for the admin dashboard: no cookie, no address, sent in the background
+  // so it survives the page being replaced. It never delays or blocks the forward.
+  try {
+    var api = /(^|\.)softogram\.in$/.test(location.hostname) ? "https://api.softogram.in" : "http://localhost:8001";
+    navigator.sendBeacon(api + "/api/campaign-hit?c=instagram_post_boost&s=" + store);
+  } catch (e) {}
+  if (link) window.location.replace(link.href);
+})();
+</script>
+</body>
+</html>

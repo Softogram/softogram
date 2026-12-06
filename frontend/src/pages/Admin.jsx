@@ -962,6 +962,65 @@ export default function Admin() {
                 )}
               </div>
 
+              <div
+                className="p-4 rounded-sm"
+                style={{ background: CARD, border: `1px solid ${BORDER}` }}
+                data-testid="admin-campaign-links"
+              >
+                <h2 className="text-xs mb-1" style={{ color: DIM, fontFamily: "var(--font-mono)" }}>
+                  campaign links ({analytics.campaignLinks?.days ?? 30}d)
+                </h2>
+                <p className="text-xs mb-3" style={{ color: DIM }}>
+                  Visits to the address on a paid advert, counted anonymously: no cookie, no address. A visit
+                  is a phone reaching our page, not an install.
+                </p>
+                {!analytics.campaignLinks || analytics.campaignLinks.total === 0 ? (
+                  <p className="text-xs" style={{ color: DIM }} data-testid="admin-campaign-links-empty">
+                    No visits yet.
+                  </p>
+                ) : (
+                  <>
+                    <div className="text-xl font-bold mb-3" style={{ color: G, fontFamily: "var(--font-mono)" }}>
+                      <span data-testid="admin-campaign-links-total">{analytics.campaignLinks.total}</span>
+                      <span className="text-xs ml-2" style={{ color: DIM }}>
+                        visits
+                      </span>
+                    </div>
+                    <div className="grid md:grid-cols-2 gap-4">
+                      <ResponsiveContainer width="100%" height={180}>
+                        <BarChart data={analytics.campaignLinks.byDay}>
+                          <CartesianGrid strokeDasharray="3 3" stroke={BORDER} />
+                          <XAxis dataKey="date" tick={{ fill: DIM, fontSize: 10 }} />
+                          <YAxis tick={{ fill: DIM, fontSize: 10 }} allowDecimals={false} />
+                          <Tooltip contentStyle={{ background: "#0d1117", border: `1px solid ${BORDER}` }} />
+                          <Bar dataKey="count" fill={G} radius={[3, 3, 0, 0]} />
+                        </BarChart>
+                      </ResponsiveContainer>
+                      <table className="text-xs w-full" style={{ color: "#cbd5e1" }}>
+                        <thead>
+                          <tr style={{ color: DIM }}>
+                            <th className="text-left font-normal">campaign</th>
+                            <th className="text-left font-normal">sent to</th>
+                            <th className="text-left font-normal">device</th>
+                            <th className="text-right font-normal">visits</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {analytics.campaignLinks.byStoreAndDevice.map((r) => (
+                            <tr key={`${r.campaign}-${r.store}-${r.device}`}>
+                              <td>{r.campaign}</td>
+                              <td>{r.store === "none" ? "the page (both buttons)" : r.store}</td>
+                              <td>{r.device}</td>
+                              <td className="text-right">{r.count}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </>
+                )}
+              </div>
+
               <div className="p-4 rounded-sm" style={{ background: CARD, border: `1px solid ${BORDER}` }}>
                 <h2 className="text-xs mb-3" style={{ color: DIM, fontFamily: "var(--font-mono)" }}>
                   traffic and funnel (PostHog)

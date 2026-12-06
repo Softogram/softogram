@@ -37,7 +37,7 @@ export default function LeadMagnet() {
   const hideOnAdmin =
     pathname.startsWith("/admin") ||
     pathname.startsWith("/upsolve") ||
-    /^\/(ryup|spicecraft(\/instagram-post-boost)?)\/?$/.test(pathname);
+    /^\/(ryup|spicecraft)\/?$/.test(pathname);
   const [open, setOpen] = useState(false);
   const [email, setEmail] = useState("");
   const [honeypot, setHoneypot] = useState("");

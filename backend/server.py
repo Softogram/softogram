@@ -30,6 +30,7 @@ from database import AsyncSessionLocal, engine
 from models import Lead, BlogPost, NewsletterSubscriber
 import cms as content_cms
 import upsolve as upsolve_module
+import campaigns as campaigns_module
 
 # --- Configuration & Setup ---
 ROOT_DIR = Path(__file__).parent
@@ -1085,6 +1086,7 @@ async def admin_analytics(request: Request):
         "leadsOverTime": [{"date": d.date().isoformat(), "count": c} for d, c in leads_by_day_rows],
         "leadsByStatus": [{"status": s, "count": c} for s, c in leads_by_status_rows],
         "topPosts": [{"title": t, "slug": s, "viewCount": v} for t, s, v in top_posts_rows],
+        "campaignLinks": await campaigns_module.summary(),
         "posthogConnected": posthog is not None,
         "posthog": posthog,
     }
@@ -1107,6 +1109,18 @@ api_router.include_router(
         client_key=_client_key,
         limiter=_upsolve_limiter,
         send_email=_send_email,
+    )
+)
+
+# Campaign links: an anonymous count of visits to the address on a paid advert. Generous, since
+# a mobile network's customers share one address, and it only guards against a flood.
+_campaign_limiter = ContactRateLimiter(
+    per_minute=int(os.getenv("CAMPAIGN_HIT_RATE_LIMIT_PER_MINUTE", "120")),
+    per_hour=int(os.getenv("CAMPAIGN_HIT_RATE_LIMIT_PER_HOUR", "2000")),
+)
+api_router.include_router(
+    campaigns_module.build_router(
+        client_key=_client_key, limiter=_campaign_limiter, strict_limiter=_e2e_strict_limiter
     )
 )
 
