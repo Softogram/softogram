@@ -85,7 +85,7 @@ export const PRODUCTS = [
     category: "Puzzle Game · Mobile App",
     desc: "A sort puzzle set in a spice mill. Tap a jar, tap another, and the first jar pours its spice in. Get every jar down to a single spice.",
     longDesc:
-      "SpiceCraft is a sort-puzzle game set in a spice mill. Tap one jar, then another, and the spice pours across; the goal is to leave every jar holding a single spice. Built in Unity for iOS and Android, free to play and supported by ads. Live on Google Play and on the App Store.",
+      "SpiceCraft is a sort-puzzle game set in a spice mill. Tap one jar, then another, and the spice pours across; the goal is to leave every jar holding a single spice. Built in Unity for iOS and Android, free to play, with no adverts. Live on Google Play and on the App Store.",
     status: "Live",
     badge: "iOS & Android",
     img: "/products/spicecraft-icon.png",
