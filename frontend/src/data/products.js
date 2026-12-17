@@ -5,6 +5,8 @@
  * stores: optional official store links, shown as badges in the product modal. Never invent reviews or numbers.
  * imgFit: "contain" shows a square app icon whole instead of cropping it. */
 
+import storeLinks from "./storeLinks.json";
+
 export const PRODUCTS = [
   {
     id: "search-to-md",
@@ -69,8 +71,12 @@ export const PRODUCTS = [
     // Store links. When the iPhone version goes live, add
     // appStore: "<App Store URL>" and the note below is replaced by a link.
     stores: {
-      googlePlay: "https://play.google.com/store/apps/details?id=com.softogram.ryup_app",
+      googlePlay: storeLinks.ryup.googlePlay,
       iosNote: "iPhone version coming soon",
+    },
+    page: {
+      path: "/ryup",
+      tagline: "An alarm clock that asks you to wake up properly. On Google Play, iPhone coming soon.",
     },
   },
   {
@@ -79,7 +85,7 @@ export const PRODUCTS = [
     category: "Puzzle Game · Mobile App",
     desc: "A sort puzzle set in a spice mill. Tap a jar, tap another, and the first jar pours its spice in. Get every jar down to a single spice.",
     longDesc:
-      "SpiceCraft is a sort-puzzle game set in a spice mill. Tap one jar, then another, and the spice pours across; the goal is to leave every jar holding a single spice. Built in Unity for iOS and Android, free to play and supported by ads. Live on Google Play and on the App Store.",
+      "SpiceCraft is a sort-puzzle game set in a spice mill. Tap one jar, then another, and the spice pours across; the goal is to leave every jar holding a single spice. Built in Unity for iOS and Android, free to play, with no adverts. Live on Google Play and on the App Store.",
     status: "Live",
     badge: "iOS & Android",
     img: "/products/spicecraft-icon.png",
@@ -94,9 +100,21 @@ export const PRODUCTS = [
     ],
     price: "Free on Google Play and the App Store",
     stores: {
-      googlePlay: "https://play.google.com/store/apps/details?id=com.softogram.spicecraft",
+      googlePlay: storeLinks.spicecraft.googlePlay,
       // Went live on the App Store on 2026-11-03, in every storefront.
-      appStore: "https://apps.apple.com/app/spicecraft-sort-puzzle/id6818140363",
+      appStore: storeLinks.spicecraft.appStore,
+    },
+    page: {
+      path: "/spicecraft",
+      tagline: "A sort puzzle set in a spice mill. Free on iPhone and Android.",
+      privacyPath: "/spicecraft/privacy",
+      // The Play Store's feature graphic: the game's own logo and wordmark.
+      banner: {
+        src: "/products/spicecraft-feature.jpg",
+        alt: "SpiceCraft: sort, pour, solve",
+        width: 1024,
+        height: 500,
+      },
     },
   },
 ];

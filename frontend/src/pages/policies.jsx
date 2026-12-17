@@ -227,21 +227,30 @@ export function CookiePolicy() {
 /**
  * SpiceCraft is a separate product (a mobile puzzle game), not a Softogram
  * client engagement, so its policy describes a different thing entirely: no
- * accounts, no purchases yet, the one real data flow being Google AdMob's ads.
+ * accounts, no purchases, no adverts (from game version 1.3), and one data flow,
+ * play statistics through Google Analytics for Firebase (from game version 1.2.1).
  * Source text lives in the SpiceCraft repo at docs/store/privacy-policy.md,
  * founder-confirmed 2026-09-30; kept in sync by hand since the two repos
  * don't share a build.
  */
 export function SpiceCraftPrivacyPolicy() {
   return (
-    <PolicyLayout title="SpiceCraft Privacy Policy" route="/spicecraft/privacy" lastUpdated="September 2026">
+    <PolicyLayout title="SpiceCraft Privacy Policy" route="/spicecraft/privacy" lastUpdated="17 December 2026">
+      <p style={{ color: "#8b949e" }}>
+        SpiceCraft is a puzzle game made by Softogram. This page explains, in plain words, what the
+        game does with information about you.
+      </p>
       <PolicySection title="The short version">
         <p>
-          The game itself does not collect anything about you. It does not ask for your name, your
-          email address or your location, and it has no accounts to sign in to. Everything the game
-          remembers is stored on your own phone. The one exception is advertising: the game shows ads
-          from Google AdMob, and AdMob collects some information about your device in order to show
-          them. That is described below.
+          The game does not ask for your email address or your location, and it has no accounts to
+          sign in to. The first time you share a picture, it asks for a name to put on it, which you
+          can skip; once you have answered, it does not ask again. A name, if you give one, is kept in
+          the game&apos;s save file on your phone, and leaves it only on a picture you choose to send.
+          Your progress is stored on your own phone. One thing leaves it. The game sends us statistics
+          about how it is played, such as which levels are started and finished, through Google
+          Analytics for Firebase, so we can make the puzzles fairer. They never carry the name you may
+          give the game, and they are never linked to your advertising ID. They are described below.
+          The game shows no adverts, and has no purchases.
         </p>
       </PolicySection>
       <PolicySection title="What the game stores on your phone">
@@ -252,6 +261,12 @@ export function SpiceCraftPrivacyPolicy() {
         <p className="mt-4">It holds:</p>
         <ul className="list-disc pl-6 space-y-2">
           <li>which levels you have unlocked, and how many stars you earned on each</li>
+          <li>
+            how many coins you have: the game&apos;s own points, which every player starts with 300 of,
+            earned by winning and spent on help, which cannot be bought with money
+          </li>
+          <li>whether you have been given those first 300 coins, so you are given them once</li>
+          <li>which caps and collars for your bottles you have bought with coins, and which you wear</li>
           <li>the puzzle you are part way through, so you can close the app and come back to it</li>
           <li>your two settings: sound on or off, and reduced motion on or off</li>
           <li>
@@ -259,68 +274,121 @@ export function SpiceCraftPrivacyPolicy() {
             say something fitting when you win
           </li>
           <li>how many levels you have won in a row, for the same reason</li>
-          <li>whether you have bought the remove-ads option, for when that exists</li>
+          <li>how many times you have started each level, for the statistics described below</li>
+          <li>
+            the name you chose to put on the pictures you share, if you gave one, and whether the game
+            has asked for it
+          </li>
+          <li>
+            how you answered the game&apos;s question about reminders, which of its two reminder
+            switches you turned on or off, whether your phone refused them, and the time they come
+          </li>
         </ul>
         <p className="mt-4">
-          There is nothing in that file that identifies you. There is no name, no email address, no
-          phone number, no account and no device identifier of any kind.
+          Nothing in that file identifies you to us, and we never see it. The one thing in it that may
+          be about you is the name for your pictures: it is whatever you typed, it need not be your
+          real name, you can change it or remove it from the Settings screen, and it is never sent
+          anywhere except on a picture you choose to send. There is no email address, no phone number,
+          no account and no device identifier of any kind.
         </p>
         <p className="mt-4">
+          Separately from that file, Google Analytics for Firebase keeps two random numbers on your
+          phone, made the first time it runs, so that one phone&apos;s statistics can be told apart
+          from another&apos;s. They are not your advertising ID and are not linked to it.
+          Uninstalling the game removes them, and a new install makes new ones.
+        </p>
+      </PolicySection>
+      <PolicySection title="Reminders">
+        <p>
+          The game asks once whether you would like reminders, after you have won a few levels, and
+          may ask once more when you start a daily streak if you said not now. Nothing is sent before
+          you say yes, on any phone. If you say yes, or turn them on in Settings, your phone shows at
+          most one reminder a day: that a level is waiting where you left it, that today&apos;s masala
+          is ready, that your next level is ready, or, while you have a daily streak, that
+          today&apos;s masala is waiting to keep it going. They come at the start of the hour you said
+          yes in, which you can change in Settings; a streak reminder can come the same day. Your
+          phone schedules these reminders itself, from inside the game; nothing is sent to us or to
+          anyone else, and no server is involved. Your phone asks your permission before the first
+          one. After three reminders with no visit to the game they stop, until you next open it.
+          There are two switches in the game&apos;s Settings, &quot;Notifications&quot; and
+          &quot;Daily streak reminder&quot;, and you can turn either off there, or all of them in your
+          phone&apos;s own settings.
+        </p>
+      </PolicySection>
+      <PolicySection title="Pictures you share">
+        <p>
+          When you tap SHARE on a seal or on the day&apos;s result, the game makes a picture of it,
+          with your name on it if you gave one, and opens your phone&apos;s own share menu with it.
+          Where it goes is your choice, made in that menu: a chat, a story, your photos, or nowhere.
+          The game does not send it anywhere by itself, and we never receive it. On an iPhone,
+          choosing Save Image puts it in your photos, which your iPhone asks your permission for the
+          first time. The game keeps only the last picture made, in a temporary folder on your phone,
+          and replaces it with the next.
+        </p>
+      </PolicySection>
+      <PolicySection title="Deleting what the game keeps">
+        <p>
           <strong className="text-white">Deleting it is simple: uninstall the game.</strong> Removing
           the app removes the file and everything in it, including your progress. We cannot restore it
           afterwards, because we never had a copy.
         </p>
       </PolicySection>
       <PolicySection title="Advertising">
-        <p>The game is free, and it pays for itself by showing ads supplied by Google AdMob.</p>
-        <p className="mt-4">You will see two kinds:</p>
-        <ul className="list-disc pl-6 space-y-2">
-          <li>
-            <strong className="text-white">Ads you choose to watch.</strong> When you run out of
-            moves, or want a hint, a peek at a hidden spice or a spare jar, the game offers you a short
-            video in exchange. You never have to watch one. Declining only means you do not get that
-            extra.
-          </li>
-          <li>
-            <strong className="text-white">Ads between levels.</strong> A full-screen ad appears after
-            some finished levels, without being asked for.
-          </li>
-        </ul>
-        <p className="mt-4">
-          To show these ads, Google collects information from your device. Google, not us, does this
-          collection, and Google is the one that holds the data. According to Google&apos;s own
-          description of what its ads library collects, this is:
-        </p>
-        <ul className="list-disc pl-6 space-y-2">
-          <li>
-            your IP address (roughly, where on the internet your phone is, which tells an advertiser
-            what country you are in)
-          </li>
-          <li>
-            your advertising ID, a resettable number Android and iOS give to apps so that ads can be
-            measured without knowing who you are
-          </li>
-          <li>what you did with the ad, such as whether you watched it or closed it</li>
-          <li>diagnostic information about your device and the app, used to find faults</li>
-        </ul>
-        <p className="mt-4">
-          Google uses this to choose which ads to show, to measure whether they worked, and to detect
-          fraud.
+        <p>
+          <strong className="text-white">The game shows no adverts.</strong> There is no video to
+          watch for more moves, no full-screen advert between levels, and nothing is sold. Every help
+          in the game is paid for with the coins you win by playing.
         </p>
         <p className="mt-4">
-          Source:{" "}
-          <a
-            href="https://developers.google.com/admob/android/privacy/play-data-disclosure"
-            className="text-cyan-400 hover:underline"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Google Play Data safety guidance for AdMob
-          </a>
-          .
+          The game never reads your advertising ID, and it does not ask whether you allow tracking.
+          Google&apos;s advertising software is still inside the game, but the game never starts it in
+          this version, so no advert is asked for and no advert information is sent to Google.
         </p>
         <p className="mt-4">
-          Google&apos;s own privacy policy explains what it does with the data it collects:{" "}
+          If adverts come back in a later version, this page will say so, and what they collect,
+          before that version is released.
+        </p>
+      </PolicySection>
+      <PolicySection title="Statistics about how the game is played">
+        <p>
+          From version 1.2.1, the game sends us statistics about how it is played, through Google
+          Analytics for Firebase, a Google service. We use them to see where players get stuck, which
+          levels are too hard, and whether help is fair, so we can make the game better.
+        </p>
+        <p className="mt-4">
+          The statistics say things like: level 8 was started for the second time; it was lost when
+          the moves ran out; a hint was used; five more moves were bought with coins. They include the
+          first pour of each attempt at a level, as two jar positions, and nothing else from the
+          board. From version 1.3 they also say what paid for each help (coins, or nothing), and when
+          the game offered to take the board back to one that could still be won and whether you took
+          it. When you win a level they say how many coins that win paid, a hard level&apos;s bonus
+          included, and roughly how many coins you hold, as a range such as 300 to 599, never the
+          exact number. When you choose a cap or collar for your bottles they say which one, whether
+          coins bought it, and the coins you then hold as the same kind of range. Firebase also
+          records some things by itself: when the game is first opened and each time it is used, how
+          long it is in front, app and phone system updates, and on Android when the game is
+          uninstalled. Each of these carries the app&apos;s version, the phone&apos;s system version,
+          whether it is a phone or a tablet, the phone&apos;s time zone, the country and region worked
+          out from your IP address, and the random numbers described above.
+        </p>
+        <p className="mt-4">
+          The statistics never include your name, the name on your pictures, an account, your
+          advertising ID, or any other identifier of your phone. Google Analytics does not keep your
+          IP address, and we have switched off its collection of your city and your phone&apos;s
+          model. We do not use the statistics for advertising, we have not linked them to any
+          advertising account, and we have switched off Google&apos;s options to use them for its own
+          products.
+        </p>
+        <p className="mt-4">
+          <strong className="text-white">
+            In the European Economic Area, the United Kingdom and Switzerland,
+          </strong>{" "}
+          nothing is sent unless you agree. Google&apos;s consent form, described below, asks you
+          about it, and if you say no, or have not answered yet, the game sends no statistics at all.
+        </p>
+        <p className="mt-4">
+          The statistics are kept for 14 months and then deleted. Google&apos;s role is described in
+          Google&apos;s own privacy policy:{" "}
           <a
             href="https://policies.google.com/privacy"
             className="text-cyan-400 hover:underline"
@@ -329,57 +397,55 @@ export function SpiceCraftPrivacyPolicy() {
           >
             policies.google.com/privacy
           </a>
-          . Google also publishes how it uses data from apps that use its services:{" "}
-          <a
-            href="https://policies.google.com/technologies/partner-sites"
-            className="text-cyan-400 hover:underline"
-            target="_blank"
-            rel="noreferrer"
-          >
-            policies.google.com/technologies/partner-sites
-          </a>
           .
         </p>
-        <p className="mt-4">
-          <strong className="text-white">You can reset or delete your advertising ID at any time</strong>,
-          from your phone&apos;s own settings. On Android it is under Settings, Google, Ads. On iPhone it
-          is under Settings, Privacy &amp; Security, Tracking. Doing so does not stop the ads; it stops
-          them being connected to what you did before.
-        </p>
       </PolicySection>
-      <PolicySection title="Your choices about ads in Europe, the UK and Switzerland">
+      <PolicySection title="Your choices in Europe, the UK and Switzerland">
         <p>
           If you are in the European Economic Area, the United Kingdom or Switzerland, the first time
-          you open the game you are asked whether you agree to personalised ads. That screen is
+          you open the game you are asked whether we may use statistics about how you play, as
+          described under &quot;Statistics about how the game is played&quot;. That screen is
           Google&apos;s consent form, shown through Google&apos;s User Messaging Platform.
         </p>
         <ul className="list-disc pl-6 space-y-2 mt-4">
-          <li>If you agree, ads may be chosen based on information about your device.</li>
-          <li>If you do not agree, you still see ads, but they are not personalised.</li>
+          <li>If you agree, the game sends the statistics.</li>
+          <li>If you do not agree, or the form cannot be shown, the game sends none.</li>
         </ul>
+        <p className="mt-4">
+          If you already answered this form before version 1.2.1, it is shown to you once more after
+          the update, because it now asks about statistics too.
+        </p>
         <p className="mt-4">
           <strong className="text-white">The game plays exactly the same either way.</strong> Nothing
           in the puzzle is locked behind that choice.
         </p>
-        <p className="mt-4">You can change your answer later from the Settings screen inside the game.</p>
+        <p className="mt-4">
+          You can change your answer later from the Settings screen inside the game, on the row called
+          &quot;Data choices&quot;.
+        </p>
       </PolicySection>
       <PolicySection title="What we do not collect">
         <p>To be unambiguous, the game does not:</p>
         <ul className="list-disc pl-6 space-y-2">
-          <li>ask for or store your name, email address, phone number or postal address</li>
+          <li>ask for your email address, phone number or postal address</li>
+          <li>
+            send the name you may give it anywhere: it stays on your phone, except on a picture you
+            choose to send
+          </li>
           <li>have accounts, logins or profiles</li>
           <li>collect or use your location</li>
           <li>read your contacts, photos, microphone, camera or files</li>
           <li>
-            use an analytics service. Unity&apos;s analytics and crash reporting are switched off in
-            this app
+            use any statistics service other than Google Analytics for Firebase, or any crash
+            reporting service. Unity&apos;s own analytics and crash reporting are switched off in this
+            app
           </li>
-          <li>show ads from any company other than Google AdMob</li>
+          <li>show adverts, from anyone</li>
           <li>sell anything, and it contains no purchases</li>
         </ul>
         <p className="mt-4">
-          We receive no information from the game at all. The only company that receives anything is
-          Google, as described above.
+          The only information we receive from the game is the statistics described above. The only
+          company that receives anything is Google, for those statistics.
         </p>
       </PolicySection>
       <PolicySection title="Children">
@@ -399,17 +465,14 @@ export function SpiceCraftPrivacyPolicy() {
         </p>
       </PolicySection>
       <PolicySection title="How long anything is kept">
-        <p>
-          We keep nothing, so there is nothing for us to delete. The data Google collects for
-          advertising is kept according to Google&apos;s own retention rules, which are described in
-          Google&apos;s privacy policy linked above.
-        </p>
+        <p>Our play statistics are kept for 14 months and then deleted automatically. We keep nothing else.</p>
       </PolicySection>
       <PolicySection title="Your rights">
         <p>
           Depending on where you live, you may have the right to ask what information is held about
-          you, to have it corrected, or to have it deleted. Because we hold nothing about you, any such
-          request about advertising data has to go to Google, whose privacy policy explains how.
+          you, to have it corrected, or to have it deleted. Our statistics carry no name and no
+          account, only random numbers we cannot see on your phone, so we cannot tell which of them
+          are yours. Uninstalling the game ends them, and they are deleted after 14 months.
         </p>
         <p className="mt-4">
           If you want to make a request of us, or you simply want to ask a question, write to{" "}
@@ -421,9 +484,9 @@ export function SpiceCraftPrivacyPolicy() {
       </PolicySection>
       <PolicySection title="Changes to this policy">
         <p>
-          If the game changes in a way that affects this policy, for example if a purchase is added,
-          this page is updated before that version of the game is released. The date at the top is the
-          date of the last change.
+          If the game changes in a way that affects this policy, for example if adverts, a purchase or
+          a new statistic is added, this page is updated before that version of the game is released.
+          The date at the top is the date of the last change.
         </p>
       </PolicySection>
       <PolicySection title="Contact">
@@ -467,7 +530,7 @@ const LINK_STYLE = { color: "#4ade80" };
  */
 export function SupportPage() {
   return (
-    <PolicyLayout title="Support" route="/support" lastUpdated="October 2026">
+    <PolicyLayout title="Support" route="/support" lastUpdated="December 2026">
       <PolicySection title="Contact us">
         <p>
           For any question about SpiceCraft or any other Softogram product, write to us and we will
@@ -506,9 +569,10 @@ export function SupportPage() {
 
       <PolicySection title="Reporting an advert">
         <p data-testid="support-report-ad">
-          SpiceCraft shows adverts from Google AdMob. If an advert is inappropriate, offensive,
-          misleading or broken, open <strong className="text-white">Settings</strong> from the gear on
-          the game&apos;s home screen and tap{" "}
+          SpiceCraft 1.3 and later show no adverts. Earlier versions show adverts from Google AdMob;
+          if you are on one and an advert is inappropriate, offensive, misleading or broken, open{" "}
+          <strong className="text-white">Settings</strong> from the gear on the game&apos;s home
+          screen and tap{" "}
           <strong className="text-white" data-testid="support-report-ad-row">
             Report an ad
           </strong>
@@ -541,16 +605,16 @@ export function SupportPage() {
           <Link to="/spicecraft/privacy" className={LINK} style={LINK_STYLE} data-testid="support-spicecraft-privacy">
             SpiceCraft privacy policy
           </Link>{" "}
-          explains what the game stores on your phone and what Google AdMob collects to show adverts.
+          explains what the game stores on your phone and what statistics it sends.
         </p>
         <p>
           In the European Economic Area, the United Kingdom and Switzerland, you can change your answer
-          about personalised adverts: open <strong className="text-white">Settings</strong> from the
-          gear on the game&apos;s home screen and tap{" "}
+          about statistics: open <strong className="text-white">Settings</strong> from the gear on the
+          game&apos;s home screen and tap{" "}
           <strong className="text-white" data-testid="support-ad-privacy-row">
-            Ad privacy choices
-          </strong>
-          .
+            Data choices
+          </strong>{" "}
+          (versions before 1.3 call this row &quot;Ad privacy choices&quot;).
         </p>
       </PolicySection>
     </PolicyLayout>

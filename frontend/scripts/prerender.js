@@ -30,6 +30,8 @@ const INDEX = path.join(BUILD_DIR, "index.html");
 const SITE_ORIGIN = "https://softogram.in";
 
 const { routes } = require(path.join(__dirname, "..", "src", "data", "routeMeta.json"));
+const storeLinks = require(path.join(__dirname, "..", "src", "data", "storeLinks.json"));
+const { storeRedirectScript } = require("./storeRedirect");
 
 /** Escape for use inside a double-quoted HTML attribute. */
 function attr(value) {
@@ -63,6 +65,11 @@ function renderRoute(baseHtml, route, meta) {
   const canonical = `${SITE_ORIGIN}${route}`;
   let html = baseHtml;
 
+  // An app's page forwards a phone to its store before any of the website's code downloads.
+  if (meta.storeLinks) {
+    html = html.replace("<head>", `<head>${storeRedirectScript(storeLinks[meta.storeLinks])}`);
+  }
+
   html = upsert(html, /<title>[\s\S]*?<\/title>/i, `<title>${text(meta.title)}</title>`);
   html = upsert(
     html,
@@ -79,8 +86,20 @@ function renderRoute(baseHtml, route, meta) {
   html = upsert(html, /<meta\s+property="og:title"[^>]*>/i, `<meta property="og:title" content="${attr(meta.title)}" />`);
   html = upsert(html, /<meta\s+property="og:description"[^>]*>/i, `<meta property="og:description" content="${attr(meta.description)}" />`);
   html = upsert(html, /<meta\s+property="og:url"[^>]*>/i, `<meta property="og:url" content="${attr(canonical)}" />`);
+  html = upsert(html, /<meta\s+name="twitter:url"[^>]*>/i, `<meta name="twitter:url" content="${attr(canonical)}" />`);
   html = upsert(html, /<meta\s+name="twitter:title"[^>]*>/i, `<meta name="twitter:title" content="${attr(meta.title)}" />`);
   html = upsert(html, /<meta\s+name="twitter:description"[^>]*>/i, `<meta name="twitter:description" content="${attr(meta.description)}" />`);
+
+  // A route with a picture of its own (SpiceCraft's page, which players' shared
+  // pictures link to) shows it in link previews instead of the site banner.
+  if (meta.image) {
+    const image = `${SITE_ORIGIN}${meta.image}`;
+    html = upsert(html, /<meta\s+property="og:image"[^>]*>/i, `<meta property="og:image" content="${attr(image)}" />`);
+    html = upsert(html, /<meta\s+property="og:image:width"[^>]*>/i, `<meta property="og:image:width" content="${attr(meta.imageWidth)}" />`);
+    html = upsert(html, /<meta\s+property="og:image:height"[^>]*>/i, `<meta property="og:image:height" content="${attr(meta.imageHeight)}" />`);
+    html = upsert(html, /<meta\s+property="og:image:alt"[^>]*>/i, `<meta property="og:image:alt" content="${attr(meta.imageAlt)}" />`);
+    html = upsert(html, /<meta\s+name="twitter:image"[^>]*>/i, `<meta name="twitter:image" content="${attr(image)}" />`);
+  }
 
   return html;
 }
@@ -112,6 +131,45 @@ function verify(route, file, meta) {
   const description = html.match(/<meta\s+name="description"\s+content="([^"]*)"/i);
   if (!description || description[1] !== attr(meta.description)) {
     problems.push("description did not match");
+  }
+
+  if (meta.image) {
+    const expectedImage = attr(`${SITE_ORIGIN}${meta.image}`);
+    for (const [name, pattern] of [
+      ["og:image", /<meta\s+property="og:image"\s+content="([^"]*)"/i],
+      ["twitter:image", /<meta\s+name="twitter:image"\s+content="([^"]*)"/i],
+    ]) {
+      const found = html.match(pattern);
+      if (!found || found[1] !== expectedImage) {
+        problems.push(`${name} is ${found ? `"${found[1]}"` : "missing"}, expected "${expectedImage}"`);
+      }
+    }
+    for (const [field, property] of [
+      ["imageWidth", "og:image:width"],
+      ["imageHeight", "og:image:height"],
+      ["imageAlt", "og:image:alt"],
+    ]) {
+      if (!meta[field]) {
+        problems.push(`has an image but no ${field} in routeMeta.json`);
+        continue;
+      }
+      const found = html.match(new RegExp(`<meta\\s+property="${property}"\\s+content="([^"]*)"`, "i"));
+      if (!found || found[1] !== attr(meta[field])) {
+        problems.push(`${property} is ${found ? `"${found[1]}"` : "missing"}, expected "${attr(meta[field])}"`);
+      }
+    }
+  }
+
+  if (meta.storeLinks) {
+    const script = storeRedirectScript(storeLinks[meta.storeLinks]);
+    const head = html.indexOf("<head>");
+    // It must come first in <head>: anything before it that downloads would delay the forward.
+    if (head < 0 || html.slice(head + "<head>".length, head + "<head>".length + script.length) !== script) {
+      problems.push("the store redirect is not the first thing in <head>");
+    }
+    if (!script.includes(storeLinks[meta.storeLinks].googlePlay)) {
+      problems.push("the store redirect does not carry the Google Play link");
+    }
   }
 
   // More than one <title> means a substitution inserted rather than replaced,

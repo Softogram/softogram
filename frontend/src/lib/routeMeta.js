@@ -30,5 +30,8 @@ export function metaFor(route) {
     title: meta.title,
     description: meta.description,
     canonical: `${SITE_ORIGIN}${route}`,
+    // Only routes with their own link-preview picture; SeoHead's default
+    // (the site banner) applies to the rest.
+    ...(meta.image ? { image: `${SITE_ORIGIN}${meta.image}` } : {}),
   };
 }
