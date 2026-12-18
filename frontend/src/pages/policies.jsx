@@ -227,15 +227,16 @@ export function CookiePolicy() {
 /**
  * SpiceCraft is a separate product (a mobile puzzle game), not a Softogram
  * client engagement, so its policy describes a different thing entirely: no
- * accounts, no purchases, no adverts (from game version 1.3), and one data flow,
- * play statistics through Google Analytics for Firebase (from game version 1.2.1).
+ * accounts, no adverts (from game version 1.3), coin packs bought through the
+ * App Store and Google Play (from game version 1.3.1), and one data flow, play
+ * statistics through Google Analytics for Firebase (from game version 1.2.1).
  * Source text lives in the SpiceCraft repo at docs/store/privacy-policy.md,
  * founder-confirmed 2026-09-30; kept in sync by hand since the two repos
  * don't share a build.
  */
 export function SpiceCraftPrivacyPolicy() {
   return (
-    <PolicyLayout title="SpiceCraft Privacy Policy" route="/spicecraft/privacy" lastUpdated="17 December 2026">
+    <PolicyLayout title="SpiceCraft Privacy Policy" route="/spicecraft/privacy" lastUpdated="19 December 2026">
       <p style={{ color: "#8b949e" }}>
         SpiceCraft is a puzzle game made by Softogram. This page explains, in plain words, what the
         game does with information about you.
@@ -250,7 +251,8 @@ export function SpiceCraftPrivacyPolicy() {
           about how it is played, such as which levels are started and finished, through Google
           Analytics for Firebase, so we can make the puzzles fairer. They never carry the name you may
           give the game, and they are never linked to your advertising ID. They are described below.
-          The game shows no adverts, and has no purchases.
+          The game shows no adverts. You can buy coins with real money; Apple&apos;s App Store or
+          Google Play takes the payment, and we never see your payment details.
         </p>
       </PolicySection>
       <PolicySection title="What the game stores on your phone">
@@ -263,9 +265,14 @@ export function SpiceCraftPrivacyPolicy() {
           <li>which levels you have unlocked, and how many stars you earned on each</li>
           <li>
             how many coins you have: the game&apos;s own points, which every player starts with 300 of,
-            earned by winning and spent on help, which cannot be bought with money
+            earned by winning or bought, and spent on help
           </li>
           <li>whether you have been given those first 300 coins, so you are given them once</li>
+          <li>
+            for each pack of coins you buy, the store&apos;s reference number for that purchase and its
+            date, so that one purchase is never paid twice; each is kept for at least 90 days after the
+            store has completed the purchase, and removed the next time you buy coins after that
+          </li>
           <li>which caps and collars for your bottles you have bought with coins, and which you wear</li>
           <li>the puzzle you are part way through, so you can close the app and come back to it</li>
           <li>your two settings: sound on or off, and reduced motion on or off</li>
@@ -333,11 +340,32 @@ export function SpiceCraftPrivacyPolicy() {
           afterwards, because we never had a copy.
         </p>
       </PolicySection>
+      <PolicySection title="Buying coins">
+        <p>
+          From version 1.3.1 you can buy packs of coins with real money, from the game&apos;s coin
+          shop. The purchase is made through Apple&apos;s App Store on an iPhone and Google Play on
+          Android, under their own terms and privacy policies. They take the payment and handle any
+          refund; we never see your card, your bank details, your Apple ID or your Google account.
+        </p>
+        <p className="mt-4">
+          When a purchase is complete, the store tells the game which pack was bought, the
+          store&apos;s reference number for that purchase, and its date. The game adds the coins and
+          keeps the reference number and date in its save file on your phone, as listed above, so
+          that the same purchase can never be paid twice. The game&apos;s own code talks only to the
+          store on your phone, and sends the purchase to no server of ours. Where the game sends
+          statistics, Google Analytics for Firebase may also record the purchase, as described under
+          &quot;Statistics about how the game is played&quot;.
+        </p>
+        <p className="mt-4">
+          Coins you buy are kept on this phone only, like the rest of your progress. There are no
+          accounts, so we cannot move them to another phone, and uninstalling the game loses them.
+        </p>
+      </PolicySection>
       <PolicySection title="Advertising">
         <p>
           <strong className="text-white">The game shows no adverts.</strong> There is no video to
-          watch for more moves, no full-screen advert between levels, and nothing is sold. Every help
-          in the game is paid for with the coins you win by playing.
+          watch for more moves and no full-screen advert between levels. Every help in the game is
+          paid for with coins.
         </p>
         <p className="mt-4">
           The game never reads your advertising ID, and it does not ask whether you allow tracking.
@@ -364,10 +392,13 @@ export function SpiceCraftPrivacyPolicy() {
           it. When you win a level they say how many coins that win paid, a hard level&apos;s bonus
           included, and roughly how many coins you hold, as a range such as 300 to 599, never the
           exact number. When you choose a cap or collar for your bottles they say which one, whether
-          coins bought it, and the coins you then hold as the same kind of range. Firebase also
-          records some things by itself: when the game is first opened and each time it is used, how
-          long it is in front, app and phone system updates, and on Android when the game is
-          uninstalled. Each of these carries the app&apos;s version, the phone&apos;s system version,
+          coins bought it, and the coins you then hold as the same kind of range. From version 1.3.1,
+          when you buy a pack of coins they say which pack, and the coins you then hold as the same
+          kind of range; never the store&apos;s reference number. Firebase also records some things
+          by itself: when the game is first opened and each time it is used, how long it is in front,
+          app and phone system updates, on Android when the game is uninstalled, and, from version
+          1.3.1, a purchase made through the App Store or Google Play, with the pack bought, its
+          price, the currency and how many were bought. Each of these carries the app&apos;s version, the phone&apos;s system version,
           whether it is a phone or a tablet, the phone&apos;s time zone, the country and region worked
           out from your IP address, and the random numbers described above.
         </p>
@@ -441,7 +472,10 @@ export function SpiceCraftPrivacyPolicy() {
             app
           </li>
           <li>show adverts, from anyone</li>
-          <li>sell anything, and it contains no purchases</li>
+          <li>
+            receive your payment details: a coin pack is paid for through Apple&apos;s App Store or
+            Google Play, and we never see your card, your bank details or your store account
+          </li>
         </ul>
         <p className="mt-4">
           The only information we receive from the game is the statistics described above. The only
@@ -520,7 +554,7 @@ const LINK_STYLE = { color: "#4ade80" };
  * same constants the footer prints, so the two cannot drift apart. Everything
  * said about SpiceCraft is checked against the game's code (the Settings rows
  * in SettingsScreen.cs, the level label at the top of the game screen): no
- * accounts, no purchases, nothing it does not have. The level example reads
+ * accounts, nothing it does not have. The level example reads
  * "Level 87", as the iOS 1.0 build under Apple's review prints it; later
  * builds print "LEVEL 87".
  *
@@ -596,6 +630,10 @@ export function SupportPage() {
         <p>
           SpiceCraft keeps your progress on your phone, not on our servers. There is no account, so we
           cannot see your progress or restore it for you.
+        </p>
+        <p>
+          Coins you buy are part of that progress, kept on your phone. A purchase is made through
+          Apple&apos;s App Store or Google Play, so a refund is asked for there, under their own rules.
         </p>
       </PolicySection>
 
