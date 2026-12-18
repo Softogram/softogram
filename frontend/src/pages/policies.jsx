@@ -236,7 +236,7 @@ export function CookiePolicy() {
  */
 export function SpiceCraftPrivacyPolicy() {
   return (
-    <PolicyLayout title="SpiceCraft Privacy Policy" route="/spicecraft/privacy" lastUpdated="18 December 2026">
+    <PolicyLayout title="SpiceCraft Privacy Policy" route="/spicecraft/privacy" lastUpdated="19 December 2026">
       <p style={{ color: "#8b949e" }}>
         SpiceCraft is a puzzle game made by Softogram. This page explains, in plain words, what the
         game does with information about you.
