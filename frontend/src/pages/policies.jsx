@@ -351,9 +351,10 @@ export function SpiceCraftPrivacyPolicy() {
           When a purchase is complete, the store tells the game which pack was bought, the
           store&apos;s reference number for that purchase, and its date. The game adds the coins and
           keeps the reference number and date in its save file on your phone, as listed above, so
-          that the same purchase can never be paid twice. The game talks only to the store on your
-          phone; it sends the purchase to no server of ours or anyone else&apos;s. It sends one
-          statistic about it, described under &quot;Statistics about how the game is played&quot;.
+          that the same purchase can never be paid twice. The game&apos;s own code talks only to the
+          store on your phone, and sends the purchase to no server of ours. Where the game sends
+          statistics, Google Analytics for Firebase may also record the purchase, as described under
+          &quot;Statistics about how the game is played&quot;.
         </p>
         <p className="mt-4">
           Coins you buy are kept on this phone only, like the rest of your progress. There are no
@@ -393,10 +394,11 @@ export function SpiceCraftPrivacyPolicy() {
           exact number. When you choose a cap or collar for your bottles they say which one, whether
           coins bought it, and the coins you then hold as the same kind of range. From version 1.3.1,
           when you buy a pack of coins they say which pack, and the coins you then hold as the same
-          kind of range; never its price, the money paid or the store&apos;s reference number.
-          Firebase also records some things by itself: when the game is first opened and each time it is used, how
-          long it is in front, app and phone system updates, and on Android when the game is
-          uninstalled. Each of these carries the app&apos;s version, the phone&apos;s system version,
+          kind of range; never the store&apos;s reference number. Firebase also records some things
+          by itself: when the game is first opened and each time it is used, how long it is in front,
+          app and phone system updates, on Android when the game is uninstalled, and, from version
+          1.3.1, a purchase made through the App Store or Google Play, with the pack bought, its
+          price, the currency and how many were bought. Each of these carries the app&apos;s version, the phone&apos;s system version,
           whether it is a phone or a tablet, the phone&apos;s time zone, the country and region worked
           out from your IP address, and the random numbers described above.
         </p>
